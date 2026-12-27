@@ -1,3 +1,4 @@
+
 name: Build Stars APK
 
 on:
@@ -36,6 +37,10 @@ jobs:
 
       - name: Extrair projeto
         run: unzip Stars_Android_Studio.zip
+
+      - name: Ajustar compatibilidade Java
+        run: |
+          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' StarsAndroid/app/build.gradle.kts
 
       - name: Compilar Stars
         run: |
